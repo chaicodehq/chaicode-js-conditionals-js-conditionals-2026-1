@@ -29,5 +29,19 @@
  * @returns {number} Shipping cost, 0 for free shipping, or -1 for invalid input
  */
 export function calculateShipping(weight, country, orderTotal) {
-  // Your code here
+
+  if(weight <=0 || orderTotal < 0){
+    return -1;
+  }
+
+const isDomestic = country === "US";
+const freeShippingThreshold = isDomestic ? 50 : 100;
+
+  if (orderTotal > freeShippingThreshold){
+    return 0;
+  }
+  return isDomestic 
+    ? (weight <= 1 ? 5 : weight <= 5 ? 10 : 15)
+    : (weight <= 1 ? 15 : weight <= 5 ? 25 : 40);
+
 }
