@@ -26,4 +26,42 @@
  */
 export function calculateGrade(score, hasExtraCredit) {
   // Your code here
+  const cridit = 5;
+
+  if (score < 0 || score > 100) {
+    return "INVALID"
+  } else {
+
+    let input = score;
+    if (hasExtraCredit) {
+      input = input + cridit;
+      if (input > 100) {
+        input = 100;
+      }
+    }
+
+
+    const Grad_F = input >= 0 && input <= 59;
+    const Grad_D = !Grad_F && input <= 69;
+    const Grad_C = !Grad_D && input <= 79;
+    const Grad_B = !Grad_C && input <= 89;
+    const Grad_A = !Grad_B && input <= 100
+
+    if (Grad_F) {
+      return "F"
+    } else if (Grad_D) {
+      return "D"
+    } else if (Grad_C) {
+      return "C"
+    } else if (Grad_B) {
+      return "B"
+    } else if (Grad_A) {
+      return "A"
+    } else {
+      return "INVALID"
+    }
+
+  }
+
+
 }

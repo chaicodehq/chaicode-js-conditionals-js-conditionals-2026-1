@@ -24,4 +24,37 @@
  */
 export function getTicketPrice(age, isWeekend) {
   // Your code here
+  let weekendPrice = 0;
+  if (Boolean(isWeekend)) {
+    weekendPrice = 3;
+  }
+  Number(age)
+
+  if (age < 0 || age === NaN) {
+    return -1
+  } else {
+    const Children = age >= 0 && age <= 12;
+    const Teens = !Children && age <= 17;
+    const Adults = !Teens && age <= 59;
+    const Senior = age => 60;
+
+    if (Children) {
+      return 8 + weekendPrice
+    } else if (Teens) {
+      return 12 + weekendPrice
+    } else if (Adults) {
+      return 15 + weekendPrice
+    } else if (Senior) {
+      return 10 + weekendPrice
+    } else {
+      return -1
+    }
+  }
+
+
 }
+
+
+
+
+
