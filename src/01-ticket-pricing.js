@@ -24,4 +24,29 @@
  */
 export function getTicketPrice(age, isWeekend) {
   // Your code here
+  if (typeof age != "number" || age < 0) {
+    return -1;
+  }
+  let ticketPrice = 0;
+  if (age >= 0 && age <= 12 && isWeekend) {
+    return 8 + 3;
+  } else if (age >= 0 && age <= 12 && !isWeekend) {
+    return 8;
+  }
+  if (age >= 13 && age <= 17 && isWeekend) {
+    return 12 + 3;
+  } else if (age >= 13 && age <= 17 && !isWeekend) {
+    return 12;
+  }
+  if (age >= 18 && age <= 59 && isWeekend) {
+    return 15 + 3;
+  } else if (age >= 18 && age <= 59 && !isWeekend) {
+    return 15;
+  }
+  if (age >= 60 && isWeekend) {
+    return 10 + 3;
+  } else if (age >= 60 && !isWeekend) {
+    return 10;
+  }
 }
+console.log(getTicketPrice(70, false));
