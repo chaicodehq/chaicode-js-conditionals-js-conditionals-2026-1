@@ -30,4 +30,35 @@
  */
 export function calculateShipping(weight, country, orderTotal) {
   // Your code here
+  if (typeof weight !== 'number' || weight <= 0 || typeof orderTotal !== 'number' || orderTotal < 0) {
+    return -1;
+  }
+
+  const isDomestic = country === "US";
+
+  // Check for free shipping first
+  if (isDomestic && orderTotal > 50) {
+    return 0;
+  } else if (!isDomestic && orderTotal > 100) {
+    return 0;
+  }
+
+  // Calculate shipping cost based on weight and destination
+  if (isDomestic) {
+    if (weight <= 1) {
+      return 5;
+    } else if (weight <= 5) {
+      return 10;
+    } else {
+      return 15;
+    }
+  } else {
+    if (weight <= 1) {
+      return 15;
+    } else if (weight <= 5) {
+      return 25;
+    } else {
+      return 40;
+    }
+  }
 }

@@ -32,4 +32,26 @@
  */
 export function getSeasonActivity(month, temperature) {
   // Your code here
+  if (typeof month !== 'number' || month < 1 || month > 12) {
+    return null;
+  }
+
+  let season;
+  let activity;
+
+  if ([12, 1, 2].includes(month)) {
+    season = "Winter";
+    activity = temperature < 0 ? "skiing" : "ice skating";
+  } else if ([3, 4, 5].includes(month)) {
+    season = "Spring";
+    activity = temperature > 20 ? "hiking" : "museum visit";
+  } else if ([6, 7, 8].includes(month)) {
+    season = "Summer";
+    activity = temperature > 35 ? "swimming" : "cycling";
+  } else {
+    season = "Autumn";
+    activity = temperature > 15 ? "nature walk" : "reading at a cafe";
+  }
+
+  return { season, activity };
 }
