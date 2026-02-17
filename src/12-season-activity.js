@@ -32,4 +32,69 @@
  */
 export function getSeasonActivity(month, temperature) {
   // Your code here
+  if (month < 1 || month > 12) {
+    return null
+  }
+
+  const suggestion = {
+    season: "",
+    activity: ""
+  }
+
+
+  switch (month) {
+    case 12:
+    case 1:
+    case 2:
+      suggestion.season = "Winter"
+      break;
+    case 3:
+    case 4:
+    case 5:
+      suggestion.season = "Spring"
+      break;
+    case 6:
+    case 7:
+    case 8:
+      suggestion.season = "Summer"
+      break;
+    case 9:
+    case 10:
+    case 11:
+      suggestion.season = "Autumn"
+      break;
+  }
+
+  switch (suggestion.season) {
+    case "Winter":
+      if (temperature < 0) {
+        suggestion.activity = "skiing"
+      } else {
+        suggestion.activity = "ice skating"
+      }
+      break;
+    case "Spring":
+      if (temperature > 20) {
+        suggestion.activity = "hiking"
+      } else {
+        suggestion.activity = "museum visit"
+      }
+      break
+    case "Summer":
+      if (temperature > 35) {
+        suggestion.activity = "swimming"
+      } else {
+        suggestion.activity = "cycling"
+      }
+      break
+    case "Autumn":
+      if (temperature > 15) {
+        suggestion.activity = "nature walk"
+      } else {
+        suggestion.activity = "reading at a cafe"
+      }
+      break
+  }
+
+  return suggestion;
 }
