@@ -29,5 +29,44 @@
  * @returns {number} Shipping cost, 0 for free shipping, or -1 for invalid input
  */
 export function calculateShipping(weight, country, orderTotal) {
-  // Your code here
+
+  if (isNaN(weight) || weight <= 0) {
+    return -1;
+  }
+  if (isNaN(orderTotal) || orderTotal <= 0) {
+    return -1;
+  }
+  if (typeof country !== "string") {
+    return 'Valid Country Name'
+  }
+  if (country === "US" && orderTotal > 50) {
+    return 0;
+  }
+
+  if (country !== "US" && orderTotal > 100) {
+    return 0;
+  }
+
+  if (country === "US") {
+    if (weight > 0 && weight <= 1) {
+      orderTotal = 5;
+    } else if (weight > 1 && weight <= 5) {
+      orderTotal = 10;
+    } else {
+      orderTotal = 15
+    }
+  }
+  if (country !== "US") {
+    if (weight > 0 && weight <= 1) {
+      orderTotal = 15;
+    } else if (weight > 1 && weight <= 5) {
+      orderTotal = 25;
+    } else {
+      orderTotal = 40;
+    }
+  }
+  return orderTotal;
+
+
+
 }

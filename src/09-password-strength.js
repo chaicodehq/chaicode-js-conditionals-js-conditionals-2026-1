@@ -26,5 +26,49 @@
  * @returns {string} "weak", "medium", "strong", or "very strong"
  */
 export function checkPasswordStrength(password) {
-  // Your code here
+  if (password == null)
+    return "weak";
+
+if (password != null && typeof password == "number") {
+  return "weak"
+}
+
+if (password != null && typeof password != "string") {
+  return -1;
+}
+
+let allowedSpecialChar ="!@#$%^&*()_+-=[]{}|;:,.<>?"
+allowedSpecialChar = allowedSpecialChar.split("")
+
+const str = password;
+const arrSplit = str.split("")
+let score = 0;
+if (arrSplit.length >= 8) {
+  score++;
+}
+
+if (arrSplit.some(char => char >= "A" && char <= "Z")) {
+  score++;
+}
+if (arrSplit.some(char => char >= "a" && char <= "z")) {
+  score++;
+}
+
+if (arrSplit.some(char => /[0-9]/.test(char))) {
+  score++;
+}
+if (arrSplit.some(char => allowedSpecialChar.includes(char))) {
+  score++;
+}
+
+if (score == 0 || score == 1) {
+  return "weak"
+} else if (score == 2 || score == 3) {
+  return "medium"
+} else if (score == 4) {
+  return "strong"
+} else if (score == 5) {
+  return "very strong"
+}
+
 }

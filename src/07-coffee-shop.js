@@ -31,5 +31,57 @@
  * @returns {number} Total price or -1 for invalid input
  */
 export function calculateCoffeePrice(size, type, extras = {}) {
-  // Your code here
+
+  const sizes = ["small", "medium", "large"]
+  if (typeof size != "string" || !sizes.includes(size)) {
+    return -1;
+  }
+
+  const coffeeTypes = ["regular", "latte", "cappuccino", "mocha"]
+  if (typeof type != "string" || !coffeeTypes.includes(type)) {
+    return -1;
+  }
+
+  //if(extras != null )
+  // if (extras != "null" && ((extras.whippedCream != "null" && typeof extras.whippedCream != "boolean") || (extras.extraShot != "null" && typeof extras.extraShot != "boolean"))) {
+  //   return -1;
+  // }
+  // if (extras != "null" && ((extras.extraShot != "null" && typeof extras.extraShot != "boolean"))) {
+  //   return -1;
+  // }
+
+  // if(extras != "null" &&( (extras.whippedCream != "null" && typeof extras.whippedCream != "boolean" ) ||(extras.extraShot != "null" && typeof extras.extraShot != "boolean" ))){
+  //   return -1;
+  // }
+  
+  var finalPrice = 0;
+  if (size == "small") {
+    finalPrice = finalPrice + 3
+  } else if (size == "medium") {
+    finalPrice = finalPrice + 4
+  } else {
+    finalPrice = finalPrice + 5
+  }
+
+  if (type =="regular") {
+    finalPrice =  finalPrice
+  }else if(type== "latte"){
+    finalPrice = finalPrice + 1
+  }else if(type == "cappuccino"){
+    finalPrice = finalPrice + 1.5
+  }else{
+    finalPrice = finalPrice + 2
+  }
+
+  if(extras.whippedCream == true){
+    finalPrice = finalPrice + 0.5
+  }
+
+  if(extras.extraShot == true){
+    finalPrice = finalPrice + 0.75
+  }
+
+  return finalPrice
+
 }
+calculateCoffeePrice("small", "latte", {whippedCream: true, extraShot: true});

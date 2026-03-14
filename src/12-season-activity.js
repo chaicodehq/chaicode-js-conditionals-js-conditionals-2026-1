@@ -31,5 +31,46 @@
  * @returns {{ season: string, activity: string } | null}
  */
 export function getSeasonActivity(month, temperature) {
-  // Your code here
+
+  if (isNaN(month) || month <= 0 || month >= 13) {
+    return null;
+  }
+  if (isNaN(temperature)) {
+    return "INVALID";
+  }
+
+  let season = null;
+  let activity = null;
+  if (month == 12 || month == 1 || month == 2) {
+    season = "Winter"
+    if (temperature < 0) {
+      activity = "skiing"
+    } else {
+      activity = "ice skating"
+    }
+  } else if ((month == 3 || month == 4 || month == 5)) {
+    season = "Spring"
+    if (temperature > 20) {
+      activity = "hiking"
+    } else {
+      activity = "museum visit"
+    }
+  } else if ((month == 6 || month == 7 || month == 8)) {
+    season = "Summer"
+    if (temperature > 35) {
+      activity = "swimming"
+    } else {
+      activity = "cycling"
+    }
+
+  } else if ((month == 9 || month == 10 || month == 11)) {
+    season = "Autumn"
+    if (temperature > 15) {
+      activity = "nature walk"
+    } else {
+      activity = "reading at a cafe"
+    }
+  }
+  return { season: season, activity: activity }
+
 }

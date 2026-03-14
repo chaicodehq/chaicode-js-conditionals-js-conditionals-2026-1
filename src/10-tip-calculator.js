@@ -30,5 +30,37 @@
  * @returns {{ tipPercentage: number, tipAmount: number, totalAmount: number } | null}
  */
 export function calculateTip(billAmount, serviceRating) {
-  // Your code here
+
+  if (isNaN(billAmount) || billAmount <= 0) {
+    return null;
+  }
+
+  if (isNaN(serviceRating) || (serviceRating < 1 || serviceRating > 5 || !Number.isInteger(serviceRating))) {
+    return null;
+  }
+
+
+  let tipPercentage=0;
+  let tip=0;
+
+  if (serviceRating == 1) {
+    tipPercentage = 5;
+    tip = 0.05 * billAmount
+  } else if (serviceRating === 2) {
+    tipPercentage = 10;
+    tip = 0.1 * billAmount
+  } else if (serviceRating === 3) {
+    tipPercentage = 15
+    tip = 0.15 * billAmount
+  } else if (serviceRating === 4) {
+    tipPercentage = 20
+    tip = 0.2 * billAmount
+  } else {
+    tipPercentage = 25
+    tip = .25 * billAmount
+  }
+  
+
+  return { tipPercentage: tipPercentage, tipAmount: tip, totalAmount: tip+billAmount } 
 }
+

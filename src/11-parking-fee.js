@@ -33,5 +33,43 @@
  * @returns {number} Parking fee or -1 for invalid input
  */
 export function calculateParkingFee(hours, vehicleType) {
-  // Your code here
+  if (isNaN(hours) || hours <= 0) {
+    return -1
+  }
+
+  hours = Math.ceil(hours);
+
+  const vehicles = ['car', 'motorcycle', 'bus']
+  if (typeof vehicleType != "string" || !vehicles.includes(vehicleType)) {
+    return -1
+  }
+
+  let totalPrice = 0;
+
+  if (vehicleType === "car") {
+    const basepriceCar = 5;
+    totalPrice = totalPrice + basepriceCar + ((hours - 1) * 3);
+    if (totalPrice > 30) {
+      return 30
+    } else {
+      return totalPrice
+    }
+  } else if (vehicleType === "motorcycle") {
+    const basepricemotorCycle = 3;
+    totalPrice = totalPrice + basepricemotorCycle + ((hours - 1) * 2);
+    if (totalPrice > 18) {
+      return 18
+    } else {
+      return totalPrice
+    }
+  } else if (vehicleType === "bus") {
+    const basepriceBus = 10;
+    totalPrice = totalPrice + basepriceBus + ((hours - 1) * 7);
+    if (totalPrice > 60) {
+      return 60
+    } else {
+      return totalPrice
+    }
+  }
+
 }
